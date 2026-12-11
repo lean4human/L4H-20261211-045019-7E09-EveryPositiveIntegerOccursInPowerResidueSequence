@@ -1,0 +1,87 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Here $\\mathbb{N}=\\{0,1,2,\\ldots\\}$. Set $a(0)=1$.",
+      "id": "zero-and-domain",
+      "lean_fragment": "  let sequence : ℕ → ℕ := fun n =>\n    Nat.strongRecOn (motive := fun _ => ℕ) n fun k earlier =>\n      if positive : 0 < k then\n        earlier (2 ^ k % k) (Nat.mod_lt _ positive) +\n          earlier (3 ^ k % k) (Nat.mod_lt _ positive)\n      else\n        1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "For each $n\\ge 1$, set $$a(n)=a(2^n\\bmod n)+a(3^n\\bmod n).$$ Each remainder lies in $\\{0,\\ldots,n-1\\}$, so the recursion defines the sequence at every natural index.",
+      "id": "positive-recursion",
+      "lean_fragment": "      if positive : 0 < k then\n        earlier (2 ^ k % k) (Nat.mod_lt _ positive) +\n          earlier (3 ^ k % k) (Nat.mod_lt _ positive)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "Let $a(n)$ be the sequence defined below. The conjecture is that every positive integer occurs as a value of the sequence, that is, $$\\forall m\\in\\mathbb{Z}_{>0}\\;\\exists n\\in\\mathbb{N},\\quad a(n)=m.$$",
+      "id": "attainment",
+      "lean_fragment": "∀ m : ℕ, 0 < m → ∃ n : ℕ, sequence n = m",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-d5644ab0fee251e38eab467d03298edfbd147484",
+  "reading": {
+    "en": {
+      "contribution": "The formal target fixes the initial value and the recurrence, then asks for a natural index attaining each prescribed positive integer.",
+      "credit": "The On-Line Encyclopedia of Integer Sequences credits the entry to Bryle Morga and dates its author line to July twenty-third, twenty twenty-four. The opening comment carries no separate byline.",
+      "motivation": "The first values suggest that the sequence obtained by adding earlier terms selected by the two power remainders may reach every positive integer.",
+      "statement": "Let $a(n)$ be the sequence defined below. The conjecture is that every positive integer occurs as a value of the sequence, that is, $$\\forall m\\in\\mathbb{Z}_{>0}\\;\\exists n\\in\\mathbb{N},\\quad a(n)=m.$$",
+      "title": "Every positive integer occurs in OEIS A374911"
+    },
+    "zh": {
+      "contribution": "形式化目标固定初值和递推规则，再要求对每个给定的正整数存在一个自然数下标，使该项恰好取到给定值。",
+      "credit": "《在线整数数列百科全书》将该条目署名为 Bryle Morga，作者栏日期为二〇二四年七月二十三日。评论栏首句没有单独署名。",
+      "motivation": "这个数列按二和三的幂的余数选取两项较早的数列值相加。条目列出的例子引出了每个正整数是否都会出现的问题。",
+      "statement": "设 $a(n)$ 为下述递推数列。猜想每个正整数都在该数列中出现，即 $$\\forall m\\in\\mathbb{Z}_{>0}\\;\\exists n\\in\\mathbb{N},\\quad a(n)=m.$$",
+      "title": "OEIS A374911 的值域包含每个正整数"
+    }
+  },
+  "repository": "lean4human/L4H-20261211-045019-7E09-EveryPositiveIntegerOccursInPowerResidueSequence",
+  "review_scope": {
+    "boundary_cases": "The initial value at zero is one. The positive branch starts at index one and evaluates the two copies of the zero term, giving two.",
+    "correspondence": {
+      "conclusion": "Each prescribed positive value has some natural index at which the fixed sequence equals that value.",
+      "correspondence": "The positive naturals are exactly the positive integers under the usual identification. Strong recursion implements the two smaller-index calls.",
+      "definitions": "The natural index starts at zero with value one. At each positive index the recurrence adds the values at the two power remainders.",
+      "hypotheses": "Only the prescribed value must be positive. The positive-index condition belongs to the recurrence, while the existential index ranges over all naturals.",
+      "reviewer": "site-review-f77RTejrP8iHf9zzjKLQl07xxswjfSygQwk5QJbZmpE",
+      "scope": "The single target is the opening range conjecture. The later questions ask about indices at value five and the classification at value four.",
+      "source_statement": "The opening comment of the OEIS entry states that the sequence is conjectured to contain all positive integers."
+    },
+    "dependencies": "Mathlib supplies natural number strong recursion and the remainder bounds. Both recursive indices decrease for a positive modulus.",
+    "domains": "The sequence maps natural indices to natural values. The proposed coverage is for all positive natural values, with zero permitted as an index.",
+    "nonvacuity": "The source gives indices for the first few values, including zero for value one and one for value two. The conjecture requires witnesses for all positive values.",
+    "preparer": "site-publication-d5644ab0fee251e38eab467d03298edfbd147484",
+    "reviewer": "site-review-f77RTejrP8iHf9zzjKLQl07xxswjfSygQwk5QJbZmpE",
+    "source_sha256": "d0e3b1121b59a8f7f46ac065cc831967619e1f4fea394950cc10e85ac242c68b",
+    "target_digest": "7c237d182694da24ea0e97b18f078230143ccf75099b9a2e7b3336d3052344f1"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Bryle Morga"
+    ],
+    "locator": "Opening sentence of the Comments section of OEIS entry A374911. OEIS 条目 A374911 的评论栏首句。",
+    "path": "README.md",
+    "prior_credit": "The OEIS entry credits Bryle Morga. Its opening comment states the range conjecture without a separate byline. 条目署名为 Bryle Morga，提出值域猜想的首条评论没有单独署名。",
+    "revision": "d5644ab0fee251e38eab467d03298edfbd147484",
+    "sha256": "d0e3b1121b59a8f7f46ac065cc831967619e1f4fea394950cc10e85ac242c68b"
+  },
+  "source_digest": "d0e3b1121b59a8f7f46ac065cc831967619e1f4fea394950cc10e85ac242c68b",
+  "sources": {
+    "README.md": {
+      "sha256": "d0e3b1121b59a8f7f46ac065cc831967619e1f4fea394950cc10e85ac242c68b"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef wishpool_target_prop : Prop :=\n  let sequence : ℕ → ℕ := fun n =>\n    Nat.strongRecOn (motive := fun _ => ℕ) n fun k earlier =>\n      if positive : 0 < k then\n        earlier (2 ^ k % k) (Nat.mod_lt _ positive) +\n          earlier (3 ^ k % k) (Nat.mod_lt _ positive)\n      else\n        1\n  ∀ m : ℕ, 0 < m → ∃ n : ℕ, sequence n = m\n",
+    "state": "preparing",
+    "target_digest": "7c237d182694da24ea0e97b18f078230143ccf75099b9a2e7b3336d3052344f1"
+  },
+  "target_id": "proposition"
+}
