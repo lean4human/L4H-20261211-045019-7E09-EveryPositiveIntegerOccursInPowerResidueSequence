@@ -1,0 +1,49 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The offset starts at zero, and the first example explicitly places value one at index zero. The modulus appears in the positive branch.",
+      "clause": "zero-and-domain",
+      "conclusion": "The frozen text and the OEIS definition assign one to the sequence at index zero, and Lean returns the same value there.",
+      "definitions": "The natural number function introduced by the local let uses strong recursion. Its zero branch returns the natural number one.",
+      "dependencies": "The branch test uses the natural number order, and the zero value is provided directly by the local recursive definition.",
+      "hypotheses": "For a natural index, failure of strict positivity means the index is zero. This selects the base branch under exactly the source condition.",
+      "nonvacuity": "Index zero belongs to the declared domain, and the source lists it as an attained index for the first positive value.",
+      "quantifiers": "The sequence is defined on every natural index, including zero. The zero branch fixes the value at precisely that index.",
+      "scope_and_credit": "The sequence definition and index origin come from the OEIS entry credited to Bryle Morga, including its first displayed example.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The least positive index is one. Both remainders there are zero, and the two base values sum to two, as in the source example.",
+      "clause": "positive-recursion",
+      "conclusion": "The positive branch sums the two earlier sequence values as the OEIS definition and its Python program prescribe.",
+      "definitions": "The two operands are sequence values at the remainders of the powers of two and three. The formula adds those values in the stated order.",
+      "dependencies": "Strong recursion accepts values at any smaller natural index. Both calls have their own remainder bound from natural number arithmetic.",
+      "hypotheses": "Strict positivity of the current natural index supplies a positive modulus and makes both remainder indices strictly smaller.",
+      "nonvacuity": "Index one satisfies the positivity test, and its two recursive calls both have the defined value at index zero.",
+      "quantifiers": "The positive branch applies at every positive natural index, with both power exponents and both divisors equal to the current index.",
+      "scope_and_credit": "Bryle Morga is credited for the OEIS entry supplying the two-base recursion. The proof of the bounds justifies the definition.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The prescribed value one is included and may use index zero. The positivity condition excludes zero as a prescribed value.",
+      "clause": "attainment",
+      "conclusion": "For the prescribed value, the witness index has sequence value equal to it. This is precisely containment of all positive integers in the range.",
+      "definitions": "The existential equality evaluates the fixed local sequence at its witness index. Positive integers correspond to strictly positive naturals.",
+      "dependencies": "The conclusion uses the preceding fixed sequence definition and natural number equality. The source examples verify finitely many values.",
+      "hypotheses": "Positivity applies to the prescribed value. The witness has the natural index domain of the source, which contains zero.",
+      "nonvacuity": "There are positive values to test, and the first source examples witness values one and two at the natural indices zero and one.",
+      "quantifiers": "For every positive natural value there exists a natural index. The order of the quantifiers allows the index to depend on the value.",
+      "scope_and_credit": "The opening OEIS comment poses the entire range conjecture. The entry credits Bryle Morga and dates its author line to July 2024.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "083b1b68c252e02c6df7482b9932b747c8c08f1a542a50239aa57445aefda36d",
+  "repository": "lean4human/L4H-20261211-045019-7E09-EveryPositiveIntegerOccursInPowerResidueSequence",
+  "reviewer_operation": "site-review-f77RTejrP8iHf9zzjKLQl07xxswjfSygQwk5QJbZmpE",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The OEIS sequence title gives the recurrence and the value at zero. Its offset and Python program confirm that the sequence starts at zero and that both powers are reduced modulo the current positive index. The opening Comments sentence asks for every positive integer to occur. The three clauses cover the domain and initial value, the full positive recurrence with both bounds, and the complete attainment claim with the witness allowed at any natural index. The subsequent questions about the parity of indices at value five and the classification of indices at value four are separately stated.",
+  "source_digest": "d0e3b1121b59a8f7f46ac065cc831967619e1f4fea394950cc10e85ac242c68b",
+  "target_id": "proposition"
+}
