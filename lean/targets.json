@@ -9,5 +9,33 @@
   "harness_revision": "d1b183641e0034958572fd9d11ea0f424bd7d938",
   "repository": "lean4human/L4H-20261211-045019-7E09-EveryPositiveIntegerOccursInPowerResidueSequence",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "open-question",
+      "reading": {
+        "en": {
+          "statement": "Let $a(n)$ be the sequence defined below. The conjecture is that every positive integer occurs as a value of the sequence, that is, $$\\forall m\\in\\mathbb{Z}_{>0}\\;\\exists n\\in\\mathbb{N},\\quad a(n)=m.$$",
+          "title": "Every positive integer occurs in OEIS A374911",
+          "value": "The conjecture asks for a sequence index attaining each prescribed positive integer under the fixed two-base remainder recursion."
+        },
+        "zh": {
+          "statement": "设 $a(n)$ 为下述递推数列。猜想每个正整数都在该数列中出现，即 $$\\forall m\\in\\mathbb{Z}_{>0}\\;\\exists n\\in\\mathbb{N},\\quad a(n)=m.$$",
+          "title": "OEIS A374911 的值域包含每个正整数",
+          "value": "该猜想要求在固定的双底数取余递推中，对每个指定的正整数给出一个取到该值的下标。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Bryle Morga"
+        ],
+        "locator": "Opening sentence of the Comments section of OEIS entry A374911. OEIS 条目 A374911 的评论栏首句。",
+        "path": "README.md",
+        "prior_credit": "The OEIS entry credits Bryle Morga. Its opening comment states the range conjecture without a separate byline. 条目署名为 Bryle Morga，提出值域猜想的首条评论没有单独署名。",
+        "revision": "d5644ab0fee251e38eab467d03298edfbd147484",
+        "sha256": "d0e3b1121b59a8f7f46ac065cc831967619e1f4fea394950cc10e85ac242c68b"
+      },
+      "state": "preparing",
+      "target_digest": "7c237d182694da24ea0e97b18f078230143ccf75099b9a2e7b3336d3052344f1"
+    }
+  }
 }
