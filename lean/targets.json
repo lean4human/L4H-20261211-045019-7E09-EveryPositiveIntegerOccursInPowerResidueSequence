@@ -24,6 +24,30 @@
           "value": "该猜想要求在固定的双底数取余递推中，对每个指定的正整数给出一个取到该值的下标。"
         }
       },
+      "review": {
+        "boundary_cases": "The initial value at zero is one. The positive branch starts at index one and evaluates the two copies of the zero term, giving two.",
+        "correspondence": {
+          "conclusion": "Each prescribed positive value has some natural index at which the fixed sequence equals that value.",
+          "correspondence": "The positive naturals are exactly the positive integers under the usual identification. Strong recursion implements the two smaller-index calls.",
+          "definitions": "The natural index starts at zero with value one. At each positive index the recurrence adds the values at the two power remainders.",
+          "hypotheses": "Only the prescribed value must be positive. The positive-index condition belongs to the recurrence, while the existential index ranges over all naturals.",
+          "reviewer": "site-review-f77RTejrP8iHf9zzjKLQl07xxswjfSygQwk5QJbZmpE",
+          "scope": "The single target is the opening range conjecture. The later questions ask about indices at value five and the classification at value four.",
+          "source_statement": "The opening comment of the OEIS entry states that the sequence is conjectured to contain all positive integers."
+        },
+        "dependencies": "Mathlib supplies natural number strong recursion and the remainder bounds. Both recursive indices decrease for a positive modulus.",
+        "domains": "The sequence maps natural indices to natural values. The proposed coverage is for all positive natural values, with zero permitted as an index.",
+        "evidence": {
+          "audit_sha256": "63a05157784112a9e41ec349e6349809d3c13c24a753b246780ee551e8147a7f",
+          "owner_pull_request": 1,
+          "proposal_sha256": "083b1b68c252e02c6df7482b9932b747c8c08f1a542a50239aa57445aefda36d"
+        },
+        "nonvacuity": "The source gives indices for the first few values, including zero for value one and one for value two. The conjecture requires witnesses for all positive values.",
+        "preparer": "site-publication-d5644ab0fee251e38eab467d03298edfbd147484",
+        "reviewer": "site-review-f77RTejrP8iHf9zzjKLQl07xxswjfSygQwk5QJbZmpE",
+        "source_sha256": "d0e3b1121b59a8f7f46ac065cc831967619e1f4fea394950cc10e85ac242c68b",
+        "target_digest": "7c237d182694da24ea0e97b18f078230143ccf75099b9a2e7b3336d3052344f1"
+      },
       "source": {
         "authors": [
           "Bryle Morga"
@@ -34,7 +58,7 @@
         "revision": "d5644ab0fee251e38eab467d03298edfbd147484",
         "sha256": "d0e3b1121b59a8f7f46ac065cc831967619e1f4fea394950cc10e85ac242c68b"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "7c237d182694da24ea0e97b18f078230143ccf75099b9a2e7b3336d3052344f1"
     }
   }
